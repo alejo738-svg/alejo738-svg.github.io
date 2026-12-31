@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una carta para Nahara</title>
+<meta property="og:title" content="Nahara, hay una carta para vos 💌">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora&display=swap" rel="stylesheet">
+<style>
+:root{--vino:#6d1f34;--noche:#3d0f1f;--rosa:#f4c6d0;--crema:#fff8f0;--oro:#c9a45c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Lora,Georgia,serif;color:var(--crema);background:linear-gradient(170deg,#3d0f1f,#6d1f34 45%,#a84d68 75%,#3d0f1f);background-color:var(--noche);min-height:100vh;line-height:1.8;text-align:center;overflow-x:hidden}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:64px 20px}
+button{font:inherit;cursor:pointer;border-radius:40px;border:1px solid var(--oro);padding:13px 30px;background:var(--crema);color:var(--vino);transition:transform .25s,box-shadow .25s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 24px #0005}
+button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+
+#inicio{transition:opacity .8s,transform .8s}
+#inicio.fuera{opacity:0;transform:scale(1.08)}
+#inicio h1{font-size:clamp(2.1rem,8vw,3.6rem);max-width:12em}
+.sobre{position:relative;width:min(280px,76vw);aspect-ratio:3/2;margin:96px 0 52px;background:#e9b4c0;border-radius:6px;box-shadow:0 24px 50px #0007;perspective:700px;animation:flota 5s ease-in-out infinite}
+.sobre i{position:absolute;display:block}
+.hoja{left:8%;right:8%;top:8%;bottom:8%;background:var(--crema);border-radius:4px;z-index:1;transition:transform 1s .6s;color:var(--vino);font:italic 500 1.5rem 'Cormorant Garamond',serif;padding-top:8px}
+.frente{inset:0;z-index:2;background:linear-gradient(150deg,#f4c6d0,#e5a3b3);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:6px}
+.solapa{left:0;right:0;top:0;height:60%;z-index:3;background:#d98c9f;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s}
+.sello{left:50%;top:52%;translate:-50% -50%;z-index:4;width:48px;height:48px;border-radius:50%;background:var(--vino);border:2px solid var(--oro);color:var(--rosa);font-style:normal;line-height:44px;transition:opacity .3s}
+.abierto .solapa{transform:rotateX(180deg);z-index:0}
+.abierto .sello{opacity:0}
+.abierto .hoja{transform:translateY(-62%)}
+@keyframes flota{50%{translate:0 -10px}}
+
+#contenido[hidden]{display:none}
+.carta{background:var(--crema) repeating-linear-gradient(transparent 0 31px,#6d1f340d 31px 32px);color:#48202b;max-width:640px;width:100%;padding:48px 26px;border-radius:4px;text-align:left;box-shadow:0 30px 70px #0007,inset 0 0 0 8px var(--crema),inset 0 0 0 9px var(--oro)}
+.carta h2{font-size:2.4rem;font-style:italic;color:var(--vino);margin-bottom:18px}
+.carta p{margin-bottom:20px}
+.rev{opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity 1.4s,transform 1.4s,filter 1.4s}
+.rev.ver{opacity:1;transform:none;filter:none}
+.firma{font:italic 600 1.7rem 'Cormorant Garamond',serif;color:var(--vino);text-align:right}
+
+h2.grande{font-size:clamp(2.2rem,8vw,3.5rem);max-width:13em}
+#oportunidad p{max-width:30em;margin:22px 0 34px;color:#ffe4ea}
+.botones{display:flex;flex-direction:column;gap:14px;width:min(300px,100%)}
+#respuesta{margin-top:30px;max-width:26em;font:italic 500 1.6rem/1.45 'Cormorant Garamond',serif}
+
+.corazon{font-size:6rem;color:var(--rosa);animation:late 1.3s infinite;filter:drop-shadow(0 0 22px #f4c6d0aa);line-height:1.3}
+@keyframes late{15%,45%{transform:scale(1.18)}30%{transform:scale(1)}}
+#musica{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9;padding:8px 16px;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
+</style>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+
+<section id="inicio">
+  <h1>Quiero arreglar las cosas contigo, Nahara</h1>
+  <div class="sobre" id="sobre" aria-hidden="true">
+    <i class="hoja">Para vos</i><i class="frente"></i><i class="solapa"></i><i class="sello">♥</i>
+  </div>
+  <button id="abrir">Abre esta carta 💌</button>
+</section>
+
+<main id="contenido" hidden>
+  <section>
+    <article class="carta">
+      <h2 class="rev">Nahara,</h2>
+      <p class="rev">Antes que nada, quiero pedirte perdón. Perdón por las cosas que hice y por las veces que pude hacerte sentir mal. Sé que no actué de la mejor manera, y no quiero esconderme detrás de excusas.</p>
+      <p class="rev">Quiero que sepas que mis intenciones con vos siempre fueron sinceras. Me empezaste a interesar de una forma que quizás no esperaba y, con el tiempo, me di cuenta de que quería conocerte de verdad y descubrir si entre nosotros podía nacer algo bonito.</p>
+      <p class="rev">Sé que mis acciones pueden haberte hecho dudar de mí, y entiendo que tengas tus razones. No espero que olvides lo que pasó ni que vuelvas a confiar de un día para otro.</p>
+      <p class="rev">Pero sí quiero que sepas que estoy dispuesto a cambiar lo que hice mal, a aprender y a demostrarte con hechos que puedo hacerlo mejor.</p>
+      <p class="rev">No soy perfecto, ni quiero decirte que lo soy. Lo que sí puedo decirte es que quiero mejorar y que, si me das la oportunidad, quiero hacerlo bien con vos.</p>
+      <p class="rev">No sé qué estarás pensando ni qué habrás decidido, pero no quería quedarme sin decirte lo importante que sos para mí y las ganas que tengo de que podamos darnos una oportunidad.</p>
+      <p class="rev">No te pido una respuesta inmediata. Solo que puedas considerar dejarme demostrarte que lo que siento es sincero.</p>
+      <p class="rev">Perdón por mis errores. De verdad me gustaría que lo que tuvimos estos meses no termine antes de siquiera haber comenzado.</p>
+      <p class="rev firma">Con todo mi cariño ♥</p>
+    </article>
+  </section>
+
+  <section id="oportunidad">
+    <h2 class="grande rev">¿Me dejarías demostrarte que puedo hacer las cosas bien?</h2>
+    <p class="rev">No te prometo ser perfecto, pero sí aprender de mis errores y demostrarte que mis intenciones son reales.</p>
+    <div class="botones rev">
+      <!-- Podés cambiar el texto de los botones acá -->
+      <button class="si">Sí, te perdono 🤍</button>
+      <button class="si">La 1ra opción 🌹</button>
+      <button class="si">La 2da opción ✨</button>
+    </div>
+    <div id="respuesta" role="status"></div>
+  </section>
+
+  <section>
+    <h2 class="grande rev">Gracias por leer hasta aquí</h2>
+    <div class="corazon" aria-hidden="true">♥</div>
+  </section>
+</main>
+
+<button id="musica" aria-pressed="false">♪ Activar música</button>
+
+<script>
+const $ = s => document.querySelector(s);
+const c = $('#cielo'), x = c.getContext('2d');
+let W, H, piezas = [];
+function medir(){
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  c.width = W * d; c.height = H * d; x.setTransform(d,0,0,d,0,0);
+}
+addEventListener('resize', medir); medir();
+
+const azar = (a,b) => a + Math.random() * (b - a);
+function pieza(tipo, extra){
+  return Object.assign({tipo, x:azar(0,W), y:azar(0,H), t:azar(5,11), vy:azar(.2,.6), vx:0, a:azar(0,6), giro:azar(-.01,.01)}, extra);
+}
+// corazones suben; pétalos de rosa y lirios caen; destellos titilan
+for(let i=0;i<14;i++) piezas.push(pieza('corazon',{vy:-azar(.15,.45)}));
+for(let i=0;i<12;i++) piezas.push(pieza('rosa'));
+for(let i=0;i<6;i++) piezas.push(pieza('lirio',{t:azar(8,12)}));
+for(let i=0;i<30;i++) piezas.push(pieza('destello',{vy:0,t:azar(2,4)}));
+
+function dibujar(p, n){
+  const t = p.t;
+  x.save(); x.translate(p.x + Math.sin(n/1400 + p.a*3)*14, p.y); x.rotate(p.tipo==='corazon' ? 0 : p.a);
+  x.beginPath();
+  if(p.tipo==='corazon'){
+    x.fillStyle='rgba(244,198,208,.45)';
+    x.moveTo(0,t*.8);
+    x.bezierCurveTo(-t*1.4,-t*.2,-t*.6,-t*1.1,0,-t*.35);
+    x.bezierCurveTo(t*.6,-t*1.1,t*1.4,-t*.2,0,t*.8);
+  } else if(p.tipo==='rosa'){
+    x.fillStyle='rgba(214,70,105,.75)';
+    x.moveTo(0,t); x.bezierCurveTo(-t*1.3,0,-t*.7,-t,0,-t*.6); x.bezierCurveTo(t*.7,-t,t*1.3,0,0,t);
+  } else if(p.tipo==='lirio'){
+    x.fillStyle='rgba(255,248,240,.8)';
+    for(let i=0;i<6;i++){ x.rotate(Math.PI/3); x.moveTo(0,0); x.quadraticCurveTo(t*.45,-t*.6,0,-t*1.3); x.quadraticCurveTo(-t*.45,-t*.6,0,0); }
+  } else {
+    x.fillStyle=`rgba(232,200,130,${.2+.6*Math.abs(Math.sin(n/900+p.a))})`;
+    for(let i=0;i<8;i++){ const r = i%2 ? t*.25 : t; x.lineTo(Math.cos(i*Math.PI/4)*r, Math.sin(i*Math.PI/4)*r); }
+  }
+  x.fill();
+  if(p.tipo==='lirio'){ x.beginPath(); x.arc(0,0,t*.18,0,7); x.fillStyle='#c9a45c'; x.fill(); }
+  x.restore();
+}
+function animar(n){
+  x.clearRect(0,0,W,H);
+  piezas = piezas.filter(p => !(p.fiesta && p.y > H+20));
+  for(const p of piezas){
+    p.y += p.vy; p.x += p.vx; p.a += p.giro;
+    if(p.fiesta){ p.vy += .09; p.vx *= .98; }
+    else if(p.y > H+20) p.y = -20;
+    else if(p.y < -20) p.y = H+20;
+    dibujar(p, n);
+  }
+  requestAnimationFrame(animar);
+}
+requestAnimationFrame(animar);
+
+$('#abrir').onclick = e => {
+  e.target.disabled = true;
+  $('#sobre').classList.add('abierto');
+  setTimeout(() => $('#inicio').classList.add('fuera'), 1900);
+  setTimeout(() => {
+    $('#inicio').hidden = true; $('#inicio').style.display = 'none';
+    $('#contenido').hidden = false; scrollTo(0,0);
+    // los párrafos aparecen de a uno a medida que se ven
+    let cola = 0;
+    const ojo = new IntersectionObserver(lista => lista.forEach(v => {
+      if(!v.isIntersecting) return;
+      ojo.unobserve(v.target);
+      setTimeout(() => { v.target.classList.add('ver'); cola--; }, 500 * cola++);
+    }), {threshold:.15});
+    document.querySelectorAll('.rev').forEach(el => ojo.observe(el));
+  }, 2700);
+};
+
+document.querySelectorAll('.si').forEach(b => b.onclick = () => {
+  for(let i=0;i<70;i++) piezas.push(pieza(i%4 ? 'corazon' : 'rosa', {x:W/2, y:H*.6, vx:azar(-7,7), vy:azar(-10,-2), fiesta:true}));
+  $('#respuesta').textContent = 'Gracias por darme esta oportunidad. Prometo valorar la confianza que estás depositando en mí. ❤️';
+  $('#respuesta').scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+// Música instrumental original generada por el navegador (sin archivos)
+let audio, reloj, paso = 0;
+const acordes = [[262,330,392,494],[220,262,330,392],[175,220,262,330],[196,247,294,392]];
+function nota(){
+  const ac = acordes[Math.floor(paso/8) % 4];
+  const f = ac[[0,1,2,3,2,1,2,1][paso%8]] * 2;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.frequency.value = f; o.type = 'sine';
+  g.gain.setValueAtTime(.001,t); g.gain.exponentialRampToValueAtTime(.12,t+.03);
+  g.gain.exponentialRampToValueAtTime(.001,t+1.8);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t+1.9);
+  paso++;
+}
+$('#musica').onclick = () => {
+  const b = $('#musica');
+  if(reloj){ clearInterval(reloj); reloj = null; audio.suspend(); }
+  else {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume(); nota(); reloj = setInterval(nota, 420);
+  }
+  b.textContent = reloj ? '♪ Silenciar' : '♪ Activar música';
+  b.setAttribute('aria-pressed', !!reloj);
+};
+</script>
+</body>
+</html>
